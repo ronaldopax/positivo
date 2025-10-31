@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Plataforma ONG — Presença Digital</title>
+  <meta name="description" content="Plataforma completa para ONGs: projetos, voluntariado, doações e transparência." />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+  <style>
+    :root{
+      --bg:#f8fafc;--card:#fff;--muted:#6b7280;
+      --accent-hex:#2e2bff;--accent-rgb:46,43,255;
+      --radius:12px;--max:1100px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:Inter,Arial,sans-serif;line-height:1.5;
+      background:linear-gradient(180deg,var(--bg),#eef2ff 80%);
+      color:#0f172a;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max);margin:auto;padding:1rem}
+    header{position:sticky;top:0;background:rgba(255,255,255,0.9);backdrop-filter:blur(8px);z-index:50;}
+    nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+    .logo{font-weight:700;font-size:1.2rem;color:var(--accent-hex);}
+    .nav-links{display:none;gap:1rem;}
+    .btn{padding:.5rem .75rem;border-radius:var(--radius);border:none;cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--accent-hex),#7c3aed);color:#fff}
+    .project-grid{display:grid;gap:1rem;margin-top:1rem}
+    .project{background:var(--card);padding:1rem;border-radius:var(--radius);box-shadow:0 2px 6px rgba(0,0,0,.05)}
+    footer{margin-top:2rem;text-align:center;padding:1rem;color:var(--muted)}
+    @media(min-width:700px){.nav-links{display:flex}.mobile-btn{display:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Plataforma ONG</div>
+        <button class="mobile-btn btn" aria-label="Abrir menu">☰</button>
+        <div class="nav-links">
+          <a href="#projects">Projetos</a>
+          <a href="#volunteer">Voluntariado</a>
+          <a href="#donate">Doar</a>
+          <a href="#about">Institucional</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="projects">
+      <h2>Projetos</h2>
+      <div style="margin:.5rem 0;display:flex;gap:.5rem;flex-wrap:wrap">
+        <input id="search" placeholder="Pesquisar projeto" style="padding:.5rem;border-radius:8px;border:1px solid #ddd">
+        <select id="filter" style="padding:.5rem;border-radius:8px;border:1px solid #ddd">
+          <option value="">Todas categorias</option>
+          <option value="Educação">Educação</option>
+          <option value="Saúde">Saúde</option>
+          <option value="Ação Social">Ação Social</option>
+          <option value="Meio Ambiente">Meio Ambiente</option>
+        </select>
+      </div>
+      <div class="project-grid" id="projectGrid">
+        <article class="project" data-cat="Educação">
+          <h3>Educação para Todos</h3>
+          <p>Categoria: Educação</p>
+          <button class="btn primary donate-btn">Doar</button>
+        </article>
+        <article class="project" data-cat="Saúde">
+          <h3>Água Limpa</h3>
+          <p>Categoria: Saúde</p>
+          <button class="btn primary donate-btn">Doar</button>
+        </article>
+        <article class="project" data-cat="Ação Social">
+          <h3>Alimentação Solidária</h3>
+          <p>Categoria: Ação Social</p>
+          <button class="btn primary donate-btn">Doar</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="volunteer" style="margin-top:2rem">
+      <h2>Voluntariado</h2>
+      <form id="volunteerForm" style="margin-top:.5rem;display:grid;gap:.5rem;max-width:400px">
+        <input type="text" id="vname" placeholder="Seu nome" required>
+        <input type="email" id="vemail" placeholder="Seu e-mail" required>
+        <select id="varea">
+          <option>Educação</option><option>Saúde</option><option>Ação Social</option><option>Meio Ambiente</option>
+        </select>
+        <button type="submit" class="btn primary">Cadastrar</button>
+      </form>
+    </section>
+
+    <section id="donate" style="margin-top:2rem">
+      <h2>Doar</h2>
+      <form id="donateForm" style="margin-top:.5rem;display:grid;gap:.5rem;max-width:400px">
+        <input type="number" id="amount" placeholder="Valor (R$)" required>
+        <select id="purpose">
+          <option>Geral</option><option>Educação</option><option>Saúde</option>
+        </select>
+        <button type="submit" class="btn primary">Confirmar doação</button>
+      </form>
+    </section>
+
+    <section id="about" style="margin-top:2rem">
+      <h2>Institucional</h2>
+      <p>Missão: promover mudanças sociais sustentáveis com foco em resultado e transparência.</p>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Plataforma ONG — Protótipo Educacional
+  </footer>
+
+  <script>
+    // Atualizar ano
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Menu responsivo
+    const menuBtn = document.querySelector(".mobile-btn");
+    const links = document.querySelector(".nav-links");
+    menuBtn.addEventListener("click", () => {
+      links.style.display = links.style.display === "flex" ? "none" : "flex";
+    });
+    document.addEventListener("click", e => {
+      if (!e.target.closest("nav")) links.style.display = "";
+    });
+
+    // Filtro e busca de projetos
+    const search = document.getElementById("search");
+    const filter = document.getElementById("filter");
+    const projects = document.querySelectorAll(".project");
+
+    function applyFilters() {
+      const term = search.value.toLowerCase();
+      const cat = filter.value;
+      projects.forEach(p => {
+        const name = p.querySelector("h3").textContent.toLowerCase();
+        const matchName = name.includes(term);
+        const matchCat = !cat || p.dataset.cat === cat;
+        p.style.display = matchName && matchCat ? "block" : "none";
+      });
+    }
+    search.addEventListener("input", applyFilters);
+    filter.addEventListener("change", applyFilters);
+
+    // Formulário voluntário
+    document.getElementById("volunteerForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const nome = document.getElementById("vname").value;
+      alert(`Obrigado, ${nome}! Seu cadastro como voluntário foi recebido.`);
+      e.target.reset();
+    });
+
+    // Formulário doação
+    document.getElementById("donateForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const valor = document.getElementById("amount").value;
+      alert(`Doação de R$${valor} registrada com sucesso! Obrigado pelo apoio!`);
+      e.target.reset();
+    });
+
+    // Botões de doar nos cards
+    document.querySelectorAll(".donate-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("donate").scrollIntoView({behavior:"smooth"});
+      });
+    });
+  </script>
+</body>
+</html>
